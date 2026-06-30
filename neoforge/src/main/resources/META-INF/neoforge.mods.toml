@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-or-later"
+
+[[mods]]
+modId = "itemphysicsfire"
+version = "${version}"
+displayName = "ItemPhysics Fire"
+authors = ["GnomeDome"]
+description = '''
+Re-adds the classic ItemPhysic feature: a flaming item (such as a dropped torch) resting on a
+flammable block for a moment sets it on fire. Designed as an add-on for ItemPhysic, but works
+standalone too.
+'''
+
+[[dependencies.itemphysicsfire]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.itemphysicsfire]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version},1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+# Optional: this add-on is built to complement ItemPhysic (items lying flat on the ground), but it
+# does not require it to function.
+[[dependencies.itemphysicsfire]]
+modId = "itemphysic"
+type = "optional"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"
